@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d16">
+<title>ASTRALIX SMP | Tienda Oficial</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #080d16;
+  color: #f5f8ff;
+}
+
+header {
+  height: 76px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #1d2b3c;
+  background: #0b111d;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #65cfff;
+}
+
+nav a {
+  color: #c4d0df;
+  text-decoration: none;
+  margin-left: 25px;
+  font-size: 14px;
+  transition: .2s;
+}
+
+nav a:hover {
+  color: #65cfff;
+}
+
+.hero {
+  text-align: center;
+  padding: 105px 20px 85px;
+  background:
+    radial-gradient(ellipse at top, #12314a 0%, #080d16 65%);
+}
+
+.tag {
+  display: inline-block;
+  border: 1px solid #24506b;
+  color: #65cfff;
+  padding: 8px 15px;
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 7vw, 68px);
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.hero h1 span {
+  color: #65cfff;
+}
+
+.hero p {
+  max-width: 570px;
+  margin: 20px auto 30px;
+  color: #9eacbd;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.status {
+  display: inline-block;
+  color: #65cfff;
+  background: #102536;
+  border: 1px solid #244c66;
+  padding: 11px 20px;
+  border-radius: 7px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 65px 22px;
+}
+
+.section-title {
+  margin-bottom: 12px;
+  font-size: 27px;
+}
+
+.section-subtitle {
+  color: #8998aa;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #101927;
+  border: 1px solid #203246;
+  border-radius: 12px;
+  padding: 28px;
+  transition: .25s;
+}
+
+.card:hover {
+  border-color: #65cfff;
+  transform: translateY(-4px);
+}
+
+.card-icon {
+  font-size: 30px;
+  margin-bottom: 22px;
+}
+
+.card h3 {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #8e9daf;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+.btn {
+  display: inline-block;
+  background: #65cfff;
+  color: #07111b;
+  border: none;
+  padding: 12px 19px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: #a1e4ff;
+}
+
+.payment {
+  margin-top: 65px;
+  padding: 30px;
+  background: #101927;
+  border: 1px solid #203246;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.payment h2 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.payment p {
+  color: #91a0b2;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.paypal {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 11px 24px;
+  border: 1px solid #35516b;
+  border-radius: 7px;
+  color: #d5eaff;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.notice {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(0,0,0,.82);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.notice-box {
+  width: 100%;
+  max-width: 430px;
+  padding: 40px 28px;
+  text-align: center;
+  background: #101927;
+  border: 1px solid #31536e;
+  border-radius: 14px;
+  box-shadow: 0 15px 60px #0008;
+}
+
+.notice-box .symbol {
+  color: #65cfff;
+  font-size: 35px;
+  margin-bottom: 20px;
+}
+
+.notice-box h2 {
+  font-size: 26px;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.notice-box h2 span {
+  color: #65cfff;
+}
+
+.notice-box p {
+  color: #9eacbd;
+  line-height: 1.8;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+footer {
+  border-top: 1px solid #1d2b3c;
+  text-align: center;
+  padding: 28px 15px;
+  color: #738397;
+  font-size: 12px;
+  line-height: 2;
+}
+
+footer span {
+  color: #65cfff;
+}
+
+@media(max-width: 600px) {
+  header {
+    padding: 0 18px;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  nav a {
+    margin-left: 10px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 80px 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ASTRALIX <span>SMP</span></div>
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#tienda">Tienda</a>
+    <a href="https://discord.gg/gygHbkQHVk" target="_blank">Discord</a>
+  </nav>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="tag">PLATAFORMA OFICIAL</div>
+  <h1>ASTRALIX <span>STORE</span></h1>
+  <p>
+    Bienvenido a la tienda oficial de ASTRALIX SMP.
+    Estamos preparando una experiencia de compra
+    exclusiva para nuestra comunidad.
+  </p>
+  <div class="status">● TIENDA EN PREPARACIÓN</div>
+</section>
+
+<main id="tienda">
+
+  <h2 class="section-title">Nuestra tienda</h2>
+  <p class="section-subtitle">
+    Explora las próximas secciones de nuestra plataforma.
+  </p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-icon">✦</div>
+      <h3>Rangos</h3>
+      <p>
+        Descubre próximamente los beneficios y ventajas
+        disponibles para los jugadores de ASTRALIX SMP.
+      </p>
+      <button class="btn" onclick="abrirAviso()">
+        Explorar sección →
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">◈</div>
+      <h3>Próximamente</h3>
+      <p>
+        Nuevas secciones y novedades llegarán
+        próximamente a nuestra tienda oficial.
+      </p>
+      <button class="btn" onclick="abrirAviso()">
+        Más información →
+      </button>
+    </div>
+
+  </div>
+
+  <section class="payment">
+    <h2>Método de pago</h2>
+    <p>
+      Nuestra plataforma contará con PayPal como
+      método de pago disponible.
+    </p>
+    <div class="paypal">PayPal · PRÓXIMAMENTE</div>
+  </section>
+
+</main>
+
+<div class="notice" id="aviso">
+  <div class="notice-box">
+    <div class="symbol">✦</div>
+    <h2>MUY <span>PRONTO</span></h2>
+    <p>
+      Estamos trabajando para ofrecerte una experiencia
+      exclusiva en ASTRALIX SMP.<br><br>
+      Esta sección estará disponible próximamente.
+      Gracias por tu paciencia y confianza.
+    </p>
+    <button class="btn" onclick="cerrarAviso()">
+      Volver a la tienda
+    </button>
+  </div>
+</div>
+
+<footer>
+  <div><span>ASTRALIX SMP</span> · TIENDA OFICIAL</div>
+  © 2026 ASTRALIX SMP. Todos los derechos reservados.
+  <br>
+  <a href="https://discord.gg/gygHbkQHVk"
+     style="color:#65cfff;text-decoration:none">
+     Comunidad de Discord
+  </a>
+</footer>
+
+<script>
+function abrirAviso() {
+  document.getElementById("aviso").style.display = "flex";
+}
+
+function cerrarAviso() {
+  document.getElementById("aviso").style.display = "none";
+}
+
+document.getElementById("aviso").addEventListener("click", function(e) {
+  if (e.target === this) cerrarAviso();
+});
+</script>
+
+</body>
+</html>
